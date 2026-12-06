@@ -71,6 +71,11 @@ Microsoft Office(Excel/Word/PowerPoint/Outlook/OneNote/Visio)와 한컴오피스
 
 새 버전은 이전 버전 **위쪽**에 `### <버전>` 제목으로 추가합니다. `push-release.ps1` 이 이 항목을 GitHub 릴리스 노트로 씁니다.
 
+### 0.11.1
+
+- 설정 → 서버에 **MCP JSON 보기** 추가: AI 클라이언트가 서버에서 받는 안내문과 도구 목록(이름·설명·입력 스키마)을 JSON 창으로 보여 주고 클립보드로 복사. 중단된 서버는 잠시 시작해 읽은 뒤 다시 끔
+- 명령줄 `mcp_office.exe --mcp-json <서버>` 추가(같은 JSON 을 표준 출력으로 출력)
+
 ### 0.11.0
 
 - **로컬 PC HTTP 방식으로 변경**: 서버마다 exe 를 따로 두던 stdio 방식 대신, `mcp_office.exe` 하나가 **트레이 아이콘으로 상주**하며 서버 8개를 `http://127.0.0.1:<포트>/mcp` 로 제공(기본 포트 39101~39108, 설치본은 서버 exe 를 내장한 단일 exe)
