@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Office 개인정보처리방침 / Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1f; --bg: #fff; --muted: #5f6368; --line: #d0d3d9; --accent: #0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e6e6ea; --bg: #121316; --muted: #a0a4ab; --line: #34373d; --accent: #8ab4f8; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 1.2em; }
+  .meta { color: var(--muted); font-size: .92rem; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+  a { color: var(--accent); }
+  code { font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+
+<section lang="ko">
+  <h1>MCP Office 개인정보처리방침</h1>
+  <p class="meta">시행일 2026-12-07 · 개발자 c0z0c.dev · 문의 <a href="https://github.com/c0z0c-release/mcp_office/issues">GitHub Issues</a></p>
+  <p>MCP Office는 AI 클라이언트(Claude, Codex, Gemini 등)가 이 PC에 설치된 Microsoft Office와 한컴 한글을 조작할 수 있게 해 주는 Windows 트레이 앱입니다. 아래는 이 앱이 정보를 다루는 방식입니다.</p>
+
+  <h2>1. 수집하는 정보</h2>
+  <ul>
+    <li>개발자 서버로 전송하거나 수집하는 개인정보가 없습니다. 개발자가 운영하는 서버도 없습니다.</li>
+    <li>광고, 사용 분석, 추적 도구를 사용하지 않습니다.</li>
+  </ul>
+
+  <h2>2. 문서와 Office 데이터</h2>
+  <ul>
+    <li>앱은 사용자가 연결한 AI 클라이언트의 요청에 따라 이 PC의 Excel, Word, PowerPoint, Outlook, OneNote, Visio, 한글을 조작합니다. 문서·메일·일정·연락처 등을 읽거나 고칠 수 있습니다.</li>
+    <li>이 앱은 그 내용을 개발자나 제3자에게 보내지 않습니다. 다만 AI 클라이언트가 도구를 호출하면 그 결과가 <b>사용자가 연결한 AI 클라이언트(와 해당 AI 서비스)에게 전달</b>됩니다. 그 이후의 처리는 해당 서비스의 개인정보처리방침을 따르며, 이 앱이 통제할 수 없습니다.</li>
+    <li>메일은 초안으로만 저장되며 앱이 전송하지 않습니다.</li>
+  </ul>
+
+  <h2>3. 기기에 저장되는 정보</h2>
+  <ul>
+    <li><b>앱 설정</b> — 서버 사용 여부, 포트, 언어, 업데이트·자동 실행 옵션, AI 클라이언트 등록 위치 등을 설정 파일(<code>hub.json</code>)에 저장합니다. 사용자가 접속 토큰을 켠 경우 그 토큰도 이 파일에 저장됩니다.</li>
+    <li><b>진단 로그</b> — 서버 시작·중단과 오류 같은 진단 정보를 기기의 로그 폴더에 저장할 수 있습니다(설정에서 끌 수 있음).</li>
+    <li><b>AI 클라이언트 설정 파일</b> — 사용자가 등록을 선택하면 Claude Desktop, Claude Code, Codex, Gemini CLI, Antigravity의 설정 파일에 이 앱의 MCP 서버 항목(주소·실행 경로)을 추가하거나 제거합니다. 다른 항목은 건드리지 않습니다.</li>
+  </ul>
+  <p>위 정보는 모두 기기 안에만 있으며 개발자에게 전송되지 않습니다.</p>
+
+  <h2>4. 네트워크 사용</h2>
+  <ul>
+    <li><b>이 PC 안의 통신</b> — AI 클라이언트와는 <code>127.0.0.1</code>(이 PC 안)에서만 통신합니다. 외부 네트워크에서는 접속할 수 없습니다.</li>
+    <li><b>업데이트 확인(GitHub 직접 배포 버전만)</b> — 새 버전을 확인·내려받기 위해 GitHub Pages(<code>c0z0c-release.github.io/mcp_office</code>)에 접속합니다. 요청에 사용자 식별 정보를 담지 않지만, 일반적인 웹 접속과 같이 GitHub가 접속 기록(IP 주소 등)을 처리할 수 있으며 이는 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보처리방침</a>을 따릅니다. 설정에서 끌 수 있습니다.</li>
+    <li><b>스토어 버전</b>은 앱 자체 업데이트 확인 기능이 없습니다(Microsoft Store가 업데이트합니다).</li>
+  </ul>
+
+  <h2>5. 제3자 제공</h2>
+  <ul>
+    <li>수집한 정보를 제3자에게 제공하지 않습니다. 단, 2항에 적은 대로 사용자가 연결한 AI 클라이언트에는 도구 결과가 전달됩니다.</li>
+  </ul>
+
+  <h2>6. 삭제</h2>
+  <ul>
+    <li>앱을 삭제하면 앱 전용 저장 정보가 함께 삭제됩니다. 설정 폴더(<code>%APPDATA%\McpOffice</code>)가 남아 있으면 직접 지울 수 있습니다.</li>
+    <li>AI 클라이언트 설정 파일의 등록 항목은 앱의 설정 화면(또는 <code>--unregister</code>)에서 제거할 수 있습니다.</li>
+  </ul>
+
+  <h2>7. 아동</h2>
+  <ul>
+    <li>이 앱은 업무용 도구이며 아동을 대상으로 하지 않습니다.</li>
+  </ul>
+
+  <h2>8. 방침 변경</h2>
+  <ul>
+    <li>내용이 바뀌면 이 페이지에 시행일과 함께 게시합니다.</li>
+  </ul>
+
+  <h2>9. 문의</h2>
+  <ul>
+    <li><a href="https://github.com/c0z0c-release/mcp_office/issues">https://github.com/c0z0c-release/mcp_office/issues</a></li>
+  </ul>
+</section>
+
+<hr>
+
+<section lang="en">
+  <h1>MCP Office Privacy Policy</h1>
+  <p class="meta">Effective 2026-12-07 · Developer c0z0c.dev · Contact <a href="https://github.com/c0z0c-release/mcp_office/issues">GitHub Issues</a></p>
+  <p>MCP Office is a Windows tray app that lets AI clients (Claude, Codex, Gemini and others) operate Microsoft Office and Hancom Hangul installed on this PC. This page explains how the app handles information.</p>
+
+  <h2>1. Information we collect</h2>
+  <ul>
+    <li>The app does not collect or send any personal information to the developer. The developer runs no servers for it.</li>
+    <li>The app uses no advertising, analytics or tracking tools.</li>
+  </ul>
+
+  <h2>2. Documents and Office data</h2>
+  <ul>
+    <li>At the request of the AI client you connect, the app operates Excel, Word, PowerPoint, Outlook, OneNote, Visio and Hangul on this PC. It can read or change documents, mail, calendar items, contacts and similar content.</li>
+    <li>The app does not send that content to the developer or to any third party. However, when an AI client calls a tool, the result is <b>passed to the AI client you connected (and its AI service)</b>. How it is handled from there is governed by that service's privacy policy and is outside this app's control.</li>
+    <li>Mail is only saved as drafts; the app never sends it.</li>
+  </ul>
+
+  <h2>3. Information stored on your device</h2>
+  <ul>
+    <li><b>App settings</b> — which servers are enabled, ports, language, update and auto-start options, and AI client registration locations are stored in a settings file (<code>hub.json</code>). If you turn on an access token, it is stored in that file too.</li>
+    <li><b>Diagnostic logs</b> — diagnostic information such as server start/stop and errors may be saved in the app's log folder (can be turned off in settings).</li>
+    <li><b>AI client configuration files</b> — if you choose to register, the app adds or removes its own MCP server entry (address and executable path) in the configuration files of Claude Desktop, Claude Code, Codex, Gemini CLI and Antigravity. Other entries are left untouched.</li>
+  </ul>
+  <p>All of this stays on your device and is never sent to the developer.</p>
+
+  <h2>4. Network use</h2>
+  <ul>
+    <li><b>Communication on this PC</b> — the app talks to AI clients only on <code>127.0.0.1</code> (this PC). It cannot be reached from other networks.</li>
+    <li><b>Update check (versions distributed directly from GitHub only)</b> — to check for and download new versions, the app connects to GitHub Pages (<code>c0z0c-release.github.io/mcp_office</code>). Requests contain no user-identifying information, but as with any web request GitHub may process connection records such as the IP address, under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. This can be turned off in settings.</li>
+    <li>The <b>Store version</b> has no self-update check (Microsoft Store handles updates).</li>
+  </ul>
+
+  <h2>5. Sharing with third parties</h2>
+  <ul>
+    <li>We do not share any collected information with third parties. As described in section 2, tool results are passed to the AI client you connect.</li>
+  </ul>
+
+  <h2>6. Deletion</h2>
+  <ul>
+    <li>Uninstalling the app removes its private data. If the settings folder (<code>%APPDATA%\McpOffice</code>) remains, you can delete it manually.</li>
+    <li>Registration entries in AI client configuration files can be removed from the app's settings window (or with <code>--unregister</code>).</li>
+  </ul>
+
+  <h2>7. Children</h2>
+  <ul>
+    <li>This app is a productivity tool and is not directed at children.</li>
+  </ul>
+
+  <h2>8. Changes</h2>
+  <ul>
+    <li>If this policy changes, the new version and its effective date will be posted on this page.</li>
+  </ul>
+
+  <h2>9. Contact</h2>
+  <ul>
+    <li><a href="https://github.com/c0z0c-release/mcp_office/issues">https://github.com/c0z0c-release/mcp_office/issues</a></li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
