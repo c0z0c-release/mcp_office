@@ -4,9 +4,9 @@
 
 .DESCRIPTION
     release\<버전>\ 폴더 중 가장 최신 버전을 찾아 그 버전을 커밋 메시지와 태그(v<버전>)로 씁니다.
-    릴리스에는 설치기 mcp_office.exe 와 서버 exe(mcp_*.exe)를 첨부합니다.
+    릴리스에는 통합 실행 파일 mcp_office.exe(서버 8개 내장)와 설정 파일 mcp_office.exe.config 를 첨부합니다.
     사용법: .\push-release.ps1 [-Message "메시지"] [-Tag] [-NoRelease] [-Draft] [-DryRun]
-    (exe 는 먼저 src\build_installer.ps1 -RebuildServers 로 빌드해 release\<버전>\ 에 놓아야 합니다.)
+    (exe 는 먼저 src\build_all.ps1 로 빌드해 release\<버전>\ 에 놓아야 합니다.)
 
 .PARAMETER Message
     커밋 메시지. 생략하면 최신 버전(예: 0.6.2)을 사용합니다.
@@ -67,18 +67,18 @@ $latest = Get-ChildItem $artifactDir -Directory -ErrorAction SilentlyContinue |
     Sort-Object { [version]$_.Name } -Descending |
     Select-Object -First 1
 if (-not $latest) {
-    throw "배포할 버전 폴더가 없습니다. src\build_installer.ps1 -RebuildServers 를 먼저 실행하세요: $artifactDir"
+    throw "배포할 버전 폴더가 없습니다. src\build_all.ps1 을 먼저 실행하세요: $artifactDir"
 }
 $version = $latest.Name
 
-# 첨부할 파일: 설치기 + 서버 exe. 설치기가 없으면 릴리스를 만들 수 없다.
-$installer = Join-Path $latest.FullName 'mcp_office.exe'
-if (-not (Test-Path -LiteralPath $installer)) {
-    throw "설치기가 없습니다: $installer (src\build_installer.ps1 로 만드세요)"
+# 첨부할 파일: 통합 실행 파일(mcp_office.exe) + 설정 파일(mcp_office.exe.config, 있을 때만).
+$exePath = Join-Path $latest.FullName 'mcp_office.exe'
+if (-not (Test-Path -LiteralPath $exePath)) {
+    throw "mcp_office.exe 가 없습니다: $exePath (src\build_all.ps1 로 만드세요)"
 }
-$assets = @(Get-Item -LiteralPath $installer) +
-    @(Get-ChildItem $latest.FullName -Directory | ForEach-Object {
-        Get-ChildItem $_.FullName -Filter 'mcp_*.exe' -File })
+$assets = @(Get-Item -LiteralPath $exePath)
+$configPath = Join-Path $latest.FullName 'mcp_office.exe.config'
+if (Test-Path -LiteralPath $configPath) { $assets += Get-Item -LiteralPath $configPath }
 
 if (-not $Message) { $Message = $version }
 Write-Cmd git -C $releaseRepo rev-parse --abbrev-ref HEAD
@@ -115,8 +115,8 @@ if ($doRelease) {
     if (-not $changes) { $changes = "mcp_office $version 릴리스" }
 
     $notes = "### What's Changed`n`n$changes`n`n---`n" +
-        "> 설치하려면 아래 **Assets** 의 ``mcp_office.exe`` 를 받아 실행하세요. " +
-        "서버 exe(``mcp_*.exe``)는 설치기에 모두 들어 있으며 개별 사용을 위해 함께 올립니다. " +
+        "> 아래 **Assets** 의 ``mcp_office.exe`` 와 ``mcp_office.exe.config`` 를 같은 폴더에 받아 ``mcp_office.exe`` 를 실행하세요. " +
+        "서버 8개가 내장되어 있으며 트레이 아이콘으로 상주합니다. " +
         "``Source code (zip/tar.gz)`` 는 GitHub 이 자동 생성하는 스냅샷이며 실행 파일이 아닙니다."
 }
 

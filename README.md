@@ -63,32 +63,6 @@ Microsoft Office(Excel/Word/PowerPoint/Outlook/OneNote/Visio)와 한컴오피스
 - Office 2016 은 Microsoft 의 지원이 2025년 10월에 종료되었습니다.
 - OneNote 는 데스크톱 앱(OneNote 2016 이상)이 필요하고, Microsoft Store 의 "OneNote for Windows 10"은 지원하지 않습니다. Outlook 은 클래식 Outlook 만 지원합니다.
 
-## 설정 (ini)
-
-각 서버 exe 옆에 `<exe>.ini`(예: `mcp_word\mcp_word.ini`)가 있고, 설치기 옆에는 `mcp_office.ini`가 있습니다. 설치할 때 주석이 달린 기본 파일이 만들어지고, 다시 설치해도 고친 값은 유지됩니다.
-
-| 키 | 기본 | 설명 |
-|---|---|---|
-| `idle.enabled` | `true` | 요청이 없으면 서버가 스스로 종료 |
-| `idle.minutes` | `10` | 종료까지의 유휴 시간(분) |
-| `idle.force` | `false` | `true` 면 문서가 열려 있어도 종료하고 숨은 Office 도 닫음(저장하지 않은 작업은 사라짐) |
-| `process.parent_watch` | `true` | AI 클라이언트가 사라지면 서버도 종료 |
-| `update.check` | `true` | (mcp_office.ini) 시작할 때 새 릴리스 확인 |
-| `update.interval_days` | `7` | (mcp_office.ini) 확인 주기(일). `0` 이면 시작할 때마다 |
-
-고치는 방법 세 가지: ini 파일을 직접 편집 / 설치 화면의 **설정(ini)...** 에서 설치된 서버에 일괄 적용 / 명령줄.
-
-```
-mcp_word.exe --config                       # 현재 값과 출처 보기
-mcp_word.exe --set idle.minutes=30          # ini 수정
-mcp_word.exe --idle-minutes 5               # 이번 실행만(서버 실행 옵션; --no-idle-exit, --idle-force 도 있음)
-mcp_office.exe --set idle.minutes=30        # 설치된 모든 서버(--servers 로 좁힘)
-mcp_office.exe --set update.interval_days=14
-mcp_office.exe --config
-```
-
-우선순위는 실행 옵션 > 환경 변수(`MCP_OFFICE_IDLE_MINUTES`) > ini > 기본값입니다. 실행 중인 서버는 다음 시작부터 적용됩니다.
-
 ## 설치
 
 릴리스의 `mcp_office.exe` 를 실행합니다(서버 8개 내장). 설치 중에는 Claude Desktop 을 **먼저 종료**하세요. 켜 둔 채 설치하면 앱이 설정 파일을 다시 써서 방금 등록한 서버가 사라질 수 있습니다. 설치 뒤에는 AI 클라이언트를 다시 시작해야 새 서버가 보입니다. 서버 exe 는 `release\<버전>\<서버>\` 에도 있습니다.
@@ -97,17 +71,23 @@ mcp_office.exe --config
 
 새 버전은 이전 버전 **위쪽**에 `### <버전>` 제목으로 추가합니다. `push-release.ps1` 이 이 항목을 GitHub 릴리스 노트로 씁니다.
 
+### 0.11.1
+
+- 설정 → 서버에 **MCP JSON 보기** 추가: AI 클라이언트가 서버에서 받는 안내문과 도구 목록(이름·설명·입력 스키마)을 JSON 창으로 보여 주고 클립보드로 복사. 중단된 서버는 잠시 시작해 읽은 뒤 다시 끔
+- 명령줄 `mcp_office.exe --mcp-json <서버>` 추가(같은 JSON 을 표준 출력으로 출력)
+
 ### 0.11.0
 
-- 설정 파일(ini) 도입: 서버 exe 옆 `<exe>.ini` 와 설치기 옆 `mcp_office.ini`. 유휴 종료·부모 감시·업데이트 확인 값을 지정하며, 다시 설치해도 고친 값 유지
-- `--config`(현재 값과 출처), `--set 키=값`(ini 수정) 추가. 설치기의 `--set` 은 설치된 모든 서버에 일괄 적용. 설치 화면에 **설정(ini)...** 추가
-- 시작할 때 새 릴리스를 확인해 알려 줌(`update.check`, `update.interval_days`)
-- Excel: 감사, 외부 연결, 슬라이서, 부분합, 가상 분석, 보호, 문서 속성, 스타일, 사용자 지정 보기, 통합 추가
-- Word: 변경 내용 검토, 문서 비교·병합, 색인, 맞춤법 검사, 문서 보호, 주석 편집, 메일 병합 추가
-- PowerPoint: 댓글, 글꼴, 하이퍼링크, 보호, 슬라이드 쇼, 사용자 지정 쇼 추가
-- Visio: 댓글, 데이터 원본, 다이어그램 유효성 검사 추가
-- Outlook: 연락처, 범주, 폴더, 메모, 반복 일정, 바쁨/한가함, 이름 확인, 항목 내보내기, 첨부 저장 추가
-- 서버가 서버 정보·출처 안내를 전달하는 방식 정리, 테스트 보강
+- **로컬 PC HTTP 방식으로 변경**: 서버마다 exe 를 따로 두던 stdio 방식 대신, `mcp_office.exe` 하나가 **트레이 아이콘으로 상주**하며 서버 8개를 `http://127.0.0.1:<포트>/mcp` 로 제공(기본 포트 39101~39108, 설치본은 서버 exe 를 내장한 단일 exe)
+- 트레이 메뉴: 전체 시작/중단, 서버별 시작/중단(포트·상태 표시), 설정, 업데이트 확인, 로그 폴더 열기, 종료
+- 트레이 아이콘 상태 표시: AI 가 도구를 호출하는 동안 초록 점이 깜빡이고, 서버가 없으면 회색, 작업 중 노랑, 오류 빨강
+- 설정 창: 서버 켜기/끄기, 포트, 자동 실행, 접속 토큰, 언어(영어 기본, 한국어 선택)
+- AI 클라이언트 등록: Claude(CLI/VS Code), Codex, Gemini CLI 는 HTTP 로, Claude Desktop·Antigravity 는 stdio→HTTP 중계(`--bridge`)로 등록. 여러 클라이언트 한 번에 등록·제거, 등록 위치 선택, 등록 상태 표시
+- 포트가 충돌하면 빈 포트로 바꾸고 등록된 클라이언트 주소를 자동 갱신
+- 도구 승인창을 없애는 서버 신뢰 자동 등록, Gemini CLI 신뢰 폴더 자동 등록(설정에서 끌 수 있음)
+- 보안: 127.0.0.1 에만 연결, 잘못된 `Host`/`Origin` 거부, 선택 접속 토큰
+- 새 버전 자동 확인·설치(설정에서 끌 수 있음), 이전 stdio 서버 등록·설치 파일 정리 기능
+- 항상 일반 사용자 권한으로 실행(관리자 권한에서 시작해도 일반 권한으로 다시 실행)
 
 ### 0.10.3
 
