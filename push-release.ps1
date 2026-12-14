@@ -6,7 +6,7 @@
     release\<버전>\ 폴더 중 가장 최신 버전을 찾아 그 버전을 커밋 메시지와 태그(v<버전>)로 씁니다.
     릴리스에는 통합 실행 파일 mcp_office.exe(서버 8개 내장)와 설정 파일 mcp_office.exe.config 를 첨부합니다.
     사용법: .\push-release.ps1 [-Message "메시지"] [-Tag] [-NoRelease] [-Draft] [-DryRun]
-    (exe 는 먼저 src\build_all.ps1 로 빌드해 release\<버전>\ 에 놓아야 합니다.)
+    (exe 는 먼저 src\allbuild.ps1 로 빌드해 release\<버전>\ 에 놓아야 합니다.)
 
 .PARAMETER Message
     커밋 메시지. 생략하면 최신 버전(예: 0.6.2)을 사용합니다.
@@ -67,14 +67,14 @@ $latest = Get-ChildItem $artifactDir -Directory -ErrorAction SilentlyContinue |
     Sort-Object { [version]$_.Name } -Descending |
     Select-Object -First 1
 if (-not $latest) {
-    throw "배포할 버전 폴더가 없습니다. src\build_all.ps1 을 먼저 실행하세요: $artifactDir"
+    throw "배포할 버전 폴더가 없습니다. src\allbuild.ps1 을 먼저 실행하세요: $artifactDir"
 }
 $version = $latest.Name
 
 # 첨부할 파일: 통합 실행 파일(mcp_office.exe) + 설정 파일(mcp_office.exe.config, 있을 때만).
 $exePath = Join-Path $latest.FullName 'mcp_office.exe'
 if (-not (Test-Path -LiteralPath $exePath)) {
-    throw "mcp_office.exe 가 없습니다: $exePath (src\build_all.ps1 로 만드세요)"
+    throw "mcp_office.exe 가 없습니다: $exePath (src\allbuild.ps1 로 만드세요)"
 }
 $assets = @(Get-Item -LiteralPath $exePath)
 $configPath = Join-Path $latest.FullName 'mcp_office.exe.config'
