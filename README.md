@@ -1,4 +1,4 @@
-# MCP Office
+# MCPToolHub
 
 AI 클라이언트(Claude Desktop, Claude Code 등)가 **설치된 데스크톱 오피스 앱을 직접 조작**하게 해 주는 MCP 서버 모음입니다.
 Microsoft Office(Excel/Word/PowerPoint/Outlook/OneNote/Visio)와 한컴오피스 **한글(HWP)** 을 지원합니다.

@@ -1,6 +1,6 @@
-# MCP Office 사용 설명서
+# MCPToolHub 사용 설명서
 
-MCP Office는 AI 어시스턴트(Claude, Codex/ChatGPT, Gemini CLI 등)가 **이 PC에 설치된 Microsoft Office와 한컴 한글을 직접 조작**하도록 연결해 주는 Windows 트레이 앱입니다. 파일을 따로 읽고 쓰는 방식이 아니라, 실행 중인 앱에 연결해 열려 있는 문서를 그 자리에서 편집합니다.
+MCPToolHub는 AI 어시스턴트(Claude, Codex/ChatGPT, Gemini CLI 등)가 **이 PC에 설치된 Microsoft Office와 한컴 한글을 직접 조작**하도록 연결해 주는 Windows 트레이 앱입니다. 파일을 따로 읽고 쓰는 방식이 아니라, 실행 중인 앱에 연결해 열려 있는 문서를 그 자리에서 편집합니다.
 
 > 이 문서는 버전 1.0.0 화면을 기준으로 합니다. 설정 화면은 한국어/영어로 전환됩니다(일반 탭).
 
@@ -26,7 +26,7 @@ MCP Office는 AI 어시스턴트(Claude, Codex/ChatGPT, Gemini CLI 등)가 **이
 ```mermaid
 flowchart LR
     AI["AI 클라이언트<br/>Claude · Codex/ChatGPT<br/>Gemini CLI · Antigravity"]
-    HUB["MCP Office<br/>(트레이 앱)<br/>127.0.0.1:39101~39108"]
+    HUB["MCPToolHub<br/>(트레이 앱)<br/>127.0.0.1:39101~39108"]
     subgraph APPS["이 PC의 데스크톱 앱"]
         direction TB
         X["Excel"] ~~~ W["Word"] ~~~ P["PowerPoint"] ~~~ V["Visio"]
@@ -61,13 +61,13 @@ flowchart LR
 | OneNote | 데스크톱 앱 OneNote. Microsoft Store의 "OneNote for Windows 10"은 지원하지 않습니다. |
 | AI 클라이언트 | MCP를 지원하는 클라이언트 (Claude, Claude Desktop, Codex/ChatGPT, Gemini CLI, Antigravity) |
 
-> **권한 수준을 맞추세요.** MCP Office와 Office 앱은 같은 권한 수준으로 실행되어야 합니다. 한쪽만 관리자 권한이면 연결되지 않습니다.
+> **권한 수준을 맞추세요.** MCPToolHub와 Office 앱은 같은 권한 수준으로 실행되어야 합니다. 한쪽만 관리자 권한이면 연결되지 않습니다.
 
 ## 3. 시작하기 (3단계)
 
 ### 1단계. 설치하고 실행
 
-Microsoft Store에서 **MCP Office**를 설치하거나, GitHub 릴리스의 `mcp_office.exe`를 실행합니다. 실행하면 알림 영역(시계 옆)에 트레이 아이콘이 생기고 설정 창이 열립니다.
+Microsoft Store에서 **MCPToolHub**를 설치하거나, GitHub 릴리스의 `mcp_office.exe`를 실행합니다. 실행하면 알림 영역(시계 옆)에 트레이 아이콘이 생기고 설정 창이 열립니다.
 
 > GitHub 판을 설치할 때는 Claude Desktop을 **먼저 종료**하세요. 켜 둔 채 설치하면 앱이 설정 파일을 다시 써서 방금 등록한 서버가 사라질 수 있습니다.
 
@@ -119,8 +119,8 @@ Microsoft Store에서 **MCP Office**를 설치하거나, GitHub 릴리스의 `mc
 | ② | 등록 상태 | `✓ 8/8 등록됨`이면 서버 8개가 모두 등록된 상태 |
 | ③ | 방식 | `HTTP 직접`: 클라이언트가 서버 주소로 바로 접속. `브리지(stdio→HTTP)`: Claude Desktop·Antigravity처럼 HTTP를 직접 쓰지 못하는 클라이언트를 위해 중간 브리지를 거쳐 접속 |
 | ④ | 설정 파일 | 등록 내용이 기록되는 파일. 링크를 클릭하면 위치를 바꿀 수 있습니다(CLI가 위치를 정하는 클라이언트는 변경 불가). |
-| ⑤ | 등록/갱신 | 선택한 클라이언트에 MCP Office 서버를 추가하거나 최신 상태로 갱신 |
-| ⑥ | 제거 | 선택한 클라이언트에서 MCP Office 항목만 삭제 |
+| ⑤ | 등록/갱신 | 선택한 클라이언트에 MCPToolHub 서버를 추가하거나 최신 상태로 갱신 |
+| ⑥ | 제거 | 선택한 클라이언트에서 MCPToolHub 항목만 삭제 |
 
 - 앱은 **자기 항목만** 추가·삭제하며 다른 내용은 건드리지 않습니다.
 - 포트나 설치 위치가 바뀌면 등록된 항목은 자동으로 최신 상태로 유지됩니다(일반 탭에서 끌 수 있음).
@@ -135,11 +135,11 @@ Microsoft Store에서 **MCP Office**를 설치하거나, GitHub 릴리스의 `mc
 | :-: | --- | --- | --- |
 | ① | 언어 | 언어(Language) | 한국어 / English |
 | ② | 시작 | 허브 시작 시 사용 설정된 서버를 자동으로 시작 | 앱을 켜면 서버가 바로 실행됩니다. |
-| | | Windows 시작 시 실행 | Store 판은 **Windows 설정 > 앱 > 시작 프로그램**에서 MCP Office를 켭니다. |
+| | | Windows 시작 시 실행 | Store 판은 **Windows 설정 > 앱 > 시작 프로그램**에서 MCPToolHub를 켭니다. |
 | ③ | 보안 | 접속 토큰 사용 | 켜면 모든 서버가 Bearer 토큰을 요구하고, 등록된 AI 클라이언트에도 새 토큰이 자동 반영됩니다. **새로 생성**으로 토큰을 바꿉니다. 기본값은 사용 안 함입니다. |
 | ④ | 업데이트 | 업데이트 | Store 판은 업데이트를 Microsoft Store가 제공합니다. GitHub 판은 새 버전 확인·자동 설치 항목이 표시됩니다. |
 | ⑤ | 동작 | AI의 MCP 사용 중 트레이 아이콘을 녹색으로 깜박임 | AI가 서버를 쓰는 동안 트레이 아이콘이 깜박입니다. |
-| | | 작업 완료 시 AI가 출처(Source) 한 줄을 표기하도록 안내 | 작업이 끝나면 AI가 응답 끝에 MCP Office를 썼다는 출처 한 줄을 적도록 안내합니다. |
+| | | 작업 완료 시 AI가 출처(Source) 한 줄을 표기하도록 안내 | 작업이 끝나면 AI가 응답 끝에 MCPToolHub를 썼다는 출처 한 줄을 적도록 안내합니다. |
 | | | 메모리 절약을 위한 Office 자동 종료 | 일정 시간 쓰지 않은 Office 앱을 종료합니다(아래 참고). |
 
 화면을 아래로 스크롤하면 다음 설정도 있습니다.
@@ -159,18 +159,18 @@ Microsoft Store에서 **MCP Office**를 설치하거나, GitHub 릴리스의 `mc
 
 ## 5. 트레이 아이콘 메뉴
 
-알림 영역의 MCP Office 아이콘을 우클릭하면 다음 메뉴가 나타납니다.
+알림 영역의 MCPToolHub 아이콘을 우클릭하면 다음 메뉴가 나타납니다.
 
 | 메뉴 | 동작 |
 | --- | --- |
-| MCP Office (N개 실행 중) | 현재 실행 중인 서버 수 |
+| MCPToolHub (N개 실행 중) | 현재 실행 중인 서버 수 |
 | 서버 | 서버별 상태 확인 |
 | 전체 시작 / 전체 중단 | 서버 일괄 시작·중단 |
 | 설정... | 설정 창 열기 |
 | 업데이트 확인... | 새 버전 확인(GitHub 판) |
 | 로그 폴더 열기 | 로그 파일이 있는 폴더 열기 |
 | 브리지 모두 강제 종료... | AI 클라이언트가 닫지 않고 남긴 stdio 브리지를 강제 종료(허브는 계속 실행). 해당 브리지를 쓰는 클라이언트는 다시 시작해야 할 수 있습니다. |
-| MCP Office 정보... | 버전·개발자 정보 |
+| MCPToolHub 정보... | 버전·개발자 정보 |
 | 종료 | 앱과 서버 종료 |
 
 AI가 서버를 사용하는 동안에는 트레이 아이콘이 녹색으로 깜박입니다(일반 탭에서 끌 수 있음).
@@ -216,7 +216,7 @@ AI가 서버를 사용하는 동안에는 트레이 아이콘이 녹색으로 �
 | --- | --- |
 | AI 클라이언트에 도구가 보이지 않음 | ① 서버 탭에서 `실행 중`인지 ② AI 클라이언트 탭에서 `✓ 8/8 등록됨`인지 ③ **AI 클라이언트를 다시 시작**했는지 |
 | 서버 상태가 `설치 안 됨` | 해당 Office 앱이 설치되어 있는지 확인한 뒤 **다시 검색** |
-| `ELEVATION_MISMATCH` 오류, 연결 안 됨 | MCP Office와 Office 앱의 권한 수준이 다릅니다. 둘 다 일반 권한(또는 둘 다 관리자)으로 실행하세요. |
+| `ELEVATION_MISMATCH` 오류, 연결 안 됨 | MCPToolHub와 Office 앱의 권한 수준이 다릅니다. 둘 다 일반 권한(또는 둘 다 관리자)으로 실행하세요. |
 | 포트 충돌(`포트 N을(를) 사용할 수 없습니다`) | 서버 탭에서 다른 포트(1024~65535)로 바꾸면 등록된 클라이언트에도 자동 반영됩니다. |
 | Claude Desktop 등록이 사라짐 | Claude Desktop을 종료한 상태에서 **등록/갱신**을 다시 누르고 Claude Desktop을 시작하세요. |
 | Gemini CLI에서 MCP가 `Disabled` | 일반 탭의 **Gemini CLI 신뢰 폴더 자동 등록**에 작업 폴더를 추가하세요. |
@@ -228,6 +228,6 @@ AI가 서버를 사용하는 동안에는 트레이 아이콘이 녹색으로 �
 
 ---
 
-*MCP Office는 독립 제품이며 Microsoft, 한글과컴퓨터, Anthropic, OpenAI, Google과 제휴 관계가 없습니다. Microsoft, Excel, Word, PowerPoint, Visio, Outlook, OneNote는 Microsoft Corporation의 상표이고, 한글(Hangul, HWP)은 주식회사 한글과컴퓨터의 상표입니다.*
+*MCPToolHub는 독립 제품이며 Microsoft, 한글과컴퓨터, Anthropic, OpenAI, Google과 제휴 관계가 없습니다. Microsoft, Excel, Word, PowerPoint, Visio, Outlook, OneNote는 Microsoft Corporation의 상표이고, 한글(Hangul, HWP)은 주식회사 한글과컴퓨터의 상표입니다.*
 
 프로젝트: <https://github.com/c0z0c-release/mcp_office>
